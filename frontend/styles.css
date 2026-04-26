@@ -1,0 +1,87 @@
+/* AeroNetB Dashboard - minimal, industrial-blue theme */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f4f6fa; color: #1d2533; }
+.hidden { display: none !important; }
+
+/* -------- LOGIN -------- */
+#login-view { min-height: 100vh; display: grid; place-items: center;
+    background: linear-gradient(135deg, #0d2b4c 0%, #1e4d8c 100%); }
+.login-card { background: #fff; padding: 2rem 2.2rem; border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.25); width: min(420px, 92vw); }
+.login-card h1 { margin: 0 0 .2rem; color: #0d2b4c; letter-spacing: 1px; }
+.sub { color: #5a6a7e; margin-top: 0; }
+#login-form label { display: block; font-size: .9rem; color: #3a4656;
+    margin-top: .9rem; }
+#login-form input { width: 100%; padding: .55rem .7rem; margin-top: .25rem;
+    border: 1px solid #c6cdd8; border-radius: 8px; font-size: .95rem; }
+#login-form input:focus { border-color: #1e4d8c; outline: none; }
+#login-form button { margin-top: 1.3rem; width: 100%; padding: .7rem;
+    background: #1e4d8c; color: #fff; border: 0; border-radius: 8px;
+    font-size: 1rem; cursor: pointer; }
+#login-form button:hover { background: #0d2b4c; }
+.err { color: #b4202a; min-height: 1.2em; font-size: .9rem; margin: .6rem 0 0; }
+.demo-users { margin-top: 1rem; font-size: .85rem; color: #4a5568; }
+.demo-users ul { padding-left: 1.1rem; margin: .4rem 0; }
+.demo-users code { background: #eef2f7; padding: 1px 6px; border-radius: 4px; }
+
+/* -------- APP SHELL -------- */
+.topbar { background: #0d2b4c; color: #fff; display: flex; align-items: center;
+    padding: .6rem 1.3rem; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+.brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; }
+#nav-tabs { display: flex; gap: .3rem; margin-left: 2rem; flex: 1; flex-wrap: wrap; }
+#nav-tabs button { background: transparent; color: #cbd5e1; border: 0;
+    padding: .5rem .9rem; border-radius: 6px; cursor: pointer; font-size: .9rem; }
+#nav-tabs button:hover { background: rgba(255,255,255,.08); color: #fff; }
+#nav-tabs button.active { background: #1e4d8c; color: #fff; }
+.user-chip { display: flex; align-items: center; gap: .6rem; font-size: .9rem; }
+.user-chip button { background: #b4202a; color: #fff; border: 0;
+    padding: .35rem .8rem; border-radius: 6px; cursor: pointer; }
+
+main { padding: 1.5rem 2rem 3rem; max-width: 1400px; margin: 0 auto; }
+h2 { color: #0d2b4c; margin: 0 0 1rem; }
+h3 { color: #1e4d8c; margin: 1.2rem 0 .6rem; }
+
+/* -------- CARDS / TABLES -------- */
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: #fff; border-radius: 10px; padding: 1rem 1.2rem;
+    box-shadow: 0 2px 6px rgba(10,30,70,.06); }
+.card h4 { margin: 0 0 .35rem; color: #5a6a7e; font-weight: 500; font-size: .85rem;
+    text-transform: uppercase; letter-spacing: .5px; }
+.card .metric { font-size: 1.8rem; font-weight: 700; color: #0d2b4c; }
+.card .sub { font-size: .82rem; color: #6b7687; margin-top: .2rem; }
+
+.chart-wrap { background: #fff; border-radius: 10px; padding: 1rem 1.2rem;
+    box-shadow: 0 2px 6px rgba(10,30,70,.06); margin-bottom: 1rem;
+    min-height: 320px; }
+.chart-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+
+table { width: 100%; border-collapse: collapse; background: #fff;
+    border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(10,30,70,.06); }
+th, td { padding: .6rem .8rem; text-align: left; font-size: .9rem;
+    border-bottom: 1px solid #eef2f7; }
+th { background: #eef2f7; color: #3a4656; font-weight: 600; text-transform: uppercase;
+    font-size: .75rem; letter-spacing: .5px; }
+tr:hover td { background: #f9fbfd; }
+
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: .75rem; font-weight: 600; }
+.pill.pass, .pill.delivered, .pill.completed { background: #d1f1d7; color: #1a6e2e; }
+.pill.fail, .pill.lost, .pill.cancelled      { background: #fbd4d6; color: #9b1c22; }
+.pill.conditional, .pill.delayed, .pill.customs { background: #fff2cf; color: #8a6a17; }
+.pill.in_transit, .pill.placed, .pill.confirmed, .pill.dispatched, .pill.pending, .pill.rework { background: #d6e6f9; color: #1e4d8c; }
+.pill.locked { background: #e0dcf3; color: #4a3a8a; }
+
+.err-banner { background: #fbd4d6; color: #9b1c22; padding: .5rem .9rem;
+    border-radius: 8px; margin-bottom: 1rem; font-size: .9rem; }
+.ok-banner  { background: #d1f1d7; color: #1a6e2e; padding: .5rem .9rem;
+    border-radius: 8px; margin-bottom: 1rem; font-size: .9rem; }
+
+.lock-icon { font-size: .8rem; color: #b4202a; margin-left: 6px; }
+.small { font-size: .8rem; color: #6b7687; }
+
+@media (max-width: 760px) {
+    .topbar { flex-wrap: wrap; padding: .5rem .8rem; }
+    #nav-tabs { margin-left: 0; }
+    main { padding: 1rem; }
+}

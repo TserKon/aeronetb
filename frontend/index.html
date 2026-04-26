@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AeroNetB - Aerospace Supply Chain Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<!-- =============== LOGIN =============== -->
+<section id="login-view" class="view">
+    <div class="login-card">
+        <h1>AeroNetB</h1>
+        <p class="sub">Aerospace Supply Chain &amp; QC Intelligence</p>
+        <form id="login-form">
+            <label>Username
+                <input type="text" id="f-username" required autocomplete="username" />
+            </label>
+            <label>Password
+                <input type="password" id="f-password" required autocomplete="current-password" />
+            </label>
+            <label>API Base URL
+                <input type="url" id="f-api" value="http://localhost:4000" required />
+            </label>
+            <button type="submit">Sign in</button>
+            <p id="login-err" class="err"></p>
+        </form>
+        <details class="demo-users">
+            <summary>Demo users (password: <code>Demo123!</code>)</summary>
+            <ul>
+                <li><b>epapadaki</b> - procurement_officer</li>
+                <li><b>mrossi</b> - quality_inspector (NDT/Dim)</li>
+                <li><b>sbecker</b> - supply_chain_manager</li>
+                <li><b>jwhitfield</b> - equipment_engineer</li>
+                <li><b>atanaka</b> - auditor</li>
+                <li><b>ndimitriou</b> - quality_inspector (Env)</li>
+            </ul>
+        </details>
+    </div>
+</section>
+
+<!-- =============== APP SHELL =============== -->
+<section id="app-view" class="view hidden">
+    <header class="topbar">
+        <div class="brand">AeroNetB</div>
+        <nav id="nav-tabs"></nav>
+        <div class="user-chip">
+            <span id="who"></span>
+            <button id="logout">Logout</button>
+        </div>
+    </header>
+
+    <main id="content"></main>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
