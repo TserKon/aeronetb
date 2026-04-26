@@ -6,7 +6,7 @@
 
 // ---------- tiny state ----------
 const state = {
-    apiBase: localStorage.getItem('aeronet.api') || 'http://localhost:4000',
+    apiBase: localStorage.getItem('aeronet.api') || (location.hostname === 'localhost' || location.protocol === 'file:' ? 'http://localhost:4000' : 'https://aeronetb-api.onrender.com'),
     token:   localStorage.getItem('aeronet.token') || null,
     user:    JSON.parse(localStorage.getItem('aeronet.user') || 'null'),
     charts:  {}
